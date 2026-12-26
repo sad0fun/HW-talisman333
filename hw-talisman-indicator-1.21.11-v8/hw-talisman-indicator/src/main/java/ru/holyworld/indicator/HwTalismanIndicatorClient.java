@@ -300,6 +300,17 @@ public class HwTalismanIndicatorClient implements ClientModInitializer {
         if (text.contains("эпическ") || text.contains("epic")) {
             return makeBadge("epic", "EPC" + tier, 0xFF9333EA);
         }
+     // Игнорируем Талисман Крушителя и другие линейки FunTime
+     if (text.contains("крушител")
+             || text.contains("карател")
+             || text.contains("мрака")
+             || text.contains("вихря")
+             || text.contains("раздора")
+             || text.contains("тирана")
+             || text.contains("ярости")
+             || text.contains("демона")) {
+         return null;
+     }
 
         // 6. Легендарный талисман — СИНИЙ
         if (text.contains("легендарн") || text.contains("legendary")) {
